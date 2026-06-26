@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>نظام الحضور والرواتب | إصدار 2026</title>
+    <style>
+        :root {
+            --primary: #0a3d1c;
+            --primary-light: #145c2f;
+            --primary-lighter: #1e7a3e;
+            --primary-soft: #e6f4ea;
+            --primary-glow: #2ecc71;
+            --accent: #f0a500;
+            --accent-light: #fff7e6;
+            --surface: #ffffff;
+            --surface-alt: #f5faf6;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-200: #e5e7eb;
+            --gray-300: #d1d5db;
+            --gray-400: #9ca3af;
+            --gray-500: #6b7280;
+            --gray-600: #4b5563;
+            --gray-700: #374151;
+            --gray-800: #1f2937;
+            --gray-900: #111827;
+            --red: #ef4444;
+            --red-light: #fef2f2;
+            --red-dark: #b91c1c;
+            --blue: #3b82f6;
+            --blue-light: #eff6ff;
+            --teal: #0d9488;
+            --teal-light: #f0fdfa;
+            --radius-xs: 6px;
+            --radius-sm: 10px;
+            --radius: 16px;
+            --radius-lg: 22px;
+            --radius-xl: 28px;
+            --radius-full: 9999px;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.09);
+            --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+            --shadow-xl: 0 24px 56px rgba(0, 0, 0, 0.15);
+            --shadow-glow: 0 0 30px rgba(46, 204, 113, 0.25);
+            --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            --font: 'Segoe UI', 'Tajawal', 'IBM Plex Sans Arabic', 'Cairo', system-ui, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: var(--font);
+            background: linear-gradient(180deg, #ecf7ef 0%, #f5faf6 40%, #fafdfb 100%);
+            color: var(--gray-800);
+            direction: rtl;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 100px;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ============ HEADER ============ */
+        .app-header {
+            background: linear-gradient(160deg, #071f0f 0%, #0a3d1c 30%, #0f4d25 60%, #145c2f 100%);
+            color: white;
+            padding: 14px 18px;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 6px 28px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(16px);
+        }
+        .app-header .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.15rem;
+            letter-spacing: -0.3px;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(255, 255, 255, 0.2);
+        }
+        .header-time {
+            font-size: 0.75rem;
+            opacity: 0.9;
+            text-align: left;
+            line-height: 1.3;
+        }
+        .btn-header {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+            padding: 8px 15px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.78rem;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+            backdrop-filter: blur(6px);
+        }
+        .btn-header:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: rgba(255, 255, 255, 0.45);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+        .btn-header:active {
+            transform: scale(0.96);
+        }
+
+        /* ============ CONTAINER ============ */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 14px 14px 20px;
+        }
+
+        /* ============ SCREENS ============ */
+        .screen {
+            display: none;
+            animation: fadeSlideIn 0.35s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ BOTTOM NAVIGATION ============ */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-top: 1px solid rgba(0, 0, 0, 0.06);
+            display: flex;
+            justify-content: space-around;
+            padding: 6px 8px 10px;
+            z-index: 100;
+            box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.06);
+            gap: 4px;
+        }
+        .nav-btn {
+            background: transparent;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--gray-500);
+            padding: 8px 14px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            cursor: pointer;
+            font-family: var(--font);
+            min-width: 55px;
+        }
+        .nav-btn .nav-icon {
+            font-size: 1.5rem;
+            font-style: normal;
+            transition: var(--transition);
+        }
+        .nav-btn.active {
+            color: var(--primary-light);
+            background: var(--primary-soft);
+        }
+        .nav-btn.active .nav-icon {
+            transform: scale(1.1);
+        }
+        .nav-btn:active {
+            transform: scale(0.92);
+            background: var(--gray-100);
+        }
+
+        /* ============ PIN SCREEN ============ */
+        .pin-screen-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 70vh;
+            gap: 18px;
+        }
+        .pin-card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 28px 22px;
+            box-shadow: var(--shadow-xl);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            border: 1px solid rgba(0, 0, 0, 0.04);
+        }
+        .pin-card h2 {
+            color: var(--primary);
+            margin-bottom: 4px;
+            font-size: 1.35rem;
+            font-weight: 800;
+        }
+        .pin-card .subtitle {
+            color: var(--gray-500);
+            font-size: 0.82rem;
+            margin-bottom: 18px;
+        }
+        .pin-display {
+            display: flex;
+            gap: 11px;
+            justify-content: center;
+            margin-bottom: 20px;
+            direction: ltr;
+        }
+        .pin-dot {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2.5px solid var(--gray-300);
+            background: var(--gray-50);
+            transition: var(--transition);
+        }
+        .pin-dot.filled {
+            border-color: var(--primary-lighter);
+            background: var(--primary-soft);
+            box-shadow: 0 0 0 8px rgba(30, 122, 62, 0.08);
+            transform: scale(1.04);
+        }
+        .pin-dot.error {
+            border-color: var(--red);
+            background: var(--red-light);
+            animation: shake 0.45s ease;
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            20% {
+                transform: translateX(-5px);
+            }
+            40% {
+                transform: translateX(5px);
+            }
+            60% {
+                transform: translateX(-3px);
+            }
+            80% {
+                transform: translateX(3px);
+            }
+        }
+        .keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px;
+            max-width: 270px;
+            margin: 0 auto;
+            direction: ltr;
+        }
+        .keypad button {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            border: 2px solid var(--gray-200);
+            background: var(--surface);
+            font-size: 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--gray-800);
+            font-family: var(--font);
+        }
+        .keypad button:hover {
+            background: #e6f4ea;
+            border-color: #4caf50;
+            transform: scale(1.06);
+            box-shadow: var(--shadow-sm);
+        }
+        .keypad button:active {
+            transform: scale(0.9);
+            background: #c8e6c9;
+        }
+        .keypad .btn-clear {
+            background: #fff3f3;
+            border-color: #fecaca;
+            color: var(--red-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .keypad .btn-enter {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .admin-link {
+            color: var(--primary-lighter);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 18px;
+            background: var(--primary-soft);
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+        }
+        .admin-link:hover {
+            background: #c8e6c9;
+        }
+        .pin-message {
+            min-height: 22px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: var(--transition);
+        }
+        .pin-message.success {
+            color: var(--primary-lighter);
+        }
+        .pin-message.error {
+            color: var(--red);
+        }
+
+        /* ============ CARDS & STATS ============ */
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            padding: 18px;
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+        .card:hover {
+            box-shadow: var(--shadow-md);
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .card-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+        .profile-card {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 26px 20px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            margin-bottom: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+        .avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #1e7a3e, #0a3d1c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            margin: 0 auto 12px;
+            box-shadow: 0 8px 28px rgba(10, 61, 28, 0.3);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 10px;
+            margin: 14px 0;
+        }
+        .stat-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 14px 12px;
+            box-shadow: var(--shadow-sm);
+            text-align: center;
+            border-right: 4px solid var(--primary-lighter);
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+        .stat-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--gray-500);
+            margin-top: 2px;
+            font-weight: 500;
+        }
+        .stat-card.danger {
+            border-right-color: var(--red);
+        }
+        .stat-card.danger .stat-value {
+            color: var(--red);
+        }
+        .stat-card.success {
+            border-right-color: var(--teal);
+            background: var(--teal-light);
+        }
+        .stat-card.success .stat-value {
+            color: var(--teal);
+        }
+        .stat-card.warning {
+            border-right-color: var(--accent);
+        }
+        .stat-card.warning .stat-value {
+            color: #b45309;
+        }
+
+        /* ============ BUTTONS ============ */
+        .btn {
+            padding: 10px 18px;
+            border-radius: var(--radius-full);
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.8rem;
+            transition: var(--transition);
+            font-family: var(--font);
+            white-space: nowrap;
+            letter-spacing: -0.2px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: var(--primary-soft);
+        }
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+        .btn-danger:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #3b2f0d;
+            font-weight: 700;
+        }
+        .btn-accent:hover {
+            filter: brightness(1.08);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-sm {
+            padding: 6px 13px;
+            font-size: 0.7rem;
+            border-radius: var(--radius-full);
+        }
+        .btn-xs {
+            padding: 4px 10px;
+            font-size: 0.65rem;
+            border-radius: var(--radius-full);
+        }
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* ============ TABLES ============ */
+        .table-wrap {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            max-height: 380px;
+            overflow-y: auto;
+            border-radius: var(--radius);
+            border: 1px solid var(--gray-200);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.78rem;
+        }
+        th,
+        td {
+            padding: 9px 10px;
+            text-align: right;
+            border-bottom: 1px solid var(--gray-100);
+        }
+        th {
+            background: #f8faf8;
+            font-weight: 700;
+            color: var(--gray-700);
+            position: sticky;
+            top: 0;
+            white-space: nowrap;
+        }
+        tr:hover td {
+            background: #f9fdf9;
+        }
+
+        /* ============ FORMS ============ */
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--gray-700);
+            font-size: 0.78rem;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px 13px;
+            border: 2px solid var(--gray-200);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            transition: var(--transition);
+            font-family: var(--font);
+            background: var(--gray-50);
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-lighter);
+            box-shadow: 0 0 0 4px rgba(30, 122, 62, 0.07);
+            background: white;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 10px;
+        }
+
+        /* ============ MODAL ============ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+            padding: 14px;
+        }
+        .modal-overlay.hidden {
+            display: none;
+        }
+        .modal {
+            background: var(--surface);
+            border-radius: var(--radius-xl);
+            padding: 22px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-xl);
+            animation: modalPop 0.3s ease;
+        }
+        @keyframes modalPop {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .modal h3 {
+            margin-bottom: 14px;
+            color: var(--primary);
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ============ ADMIN TABS ============ */
+        .admin-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-bottom: 14px;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 4px 0;
+        }
+        .admin-tab {
+            padding: 9px 15px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.72rem;
+            white-space: nowrap;
+            transition: var(--transition);
+            border: 2px solid var(--gray-200);
+            background: var(--surface);
+            color: var(--gray-600);
+            font-family: var(--font);
+        }
+        .admin-tab:hover {
+            border-color: var(--primary-lighter);
+            background: var(--primary-soft);
+        }
+        .admin-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ============ TOAST ============ */
+        .toast-container {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 300;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            align-items: center;
+        }
+        .toast {
+            padding: 11px 22px;
+            border-radius: var(--radius-full);
+            color: white;
+            font-weight: 700;
+            font-size: 0.8rem;
+            animation: toastIn 0.3s ease, toastOut 0.3s ease 2.5s forwards;
+            box-shadow: var(--shadow-lg);
+            white-space: nowrap;
+        }
+        .toast.success {
+            background: #1e7a3e;
+        }
+        .toast.error {
+            background: #ef4444;
+        }
+        .toast.info {
+            background: #3b82f6;
+        }
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes toastOut {
+            to {
+                opacity: 0;
+                transform: translateY(-24px);
+            }
+        }
+
+        /* ============ BADGE ============ */
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 0.7rem;
+        }
+        .badge-green {
+            background: #e6f4ea;
+            color: #145c2f;
+        }
+        .badge-red {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+        .badge-orange {
+            background: #fff7e6;
+            color: #b45309;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 480px) {
+            .app-header {
+                padding: 10px 12px;
+            }
+            .app-header .logo {
+                font-size: 1rem;
+                gap: 6px;
+            }
+            .logo-icon {
+                width: 34px;
+                height: 34px;
+                font-size: 1.2rem;
+                border-radius: 10px;
+            }
+            .pin-card {
+                padding: 20px 14px;
+            }
+            .pin-dot {
+                width: 36px;
+                height: 36px;
+            }
+            .keypad button {
+                font-size: 1.1rem;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .admin-tab {
+                padding: 7px 10px;
+                font-size: 0.65rem;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            th,
+            td {
+                padding: 6px 7px;
+                font-size: 0.68rem;
+            }
+            .modal {
+                padding: 16px;
+                border-radius: var(--radius-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="app-header">
+        <div class="logo">
+            <span class="logo-icon">👥</span>
+            <span>نظام الحضور 2026</span>
+        </div>
+        <span class="header-time" id="headerTime"></span>
+        <button class="btn-header" onclick="goToPIN()" title="تسجيل الخروج">🔐 خروج</button>
+    </header>
+
+    <!-- ==================== TOAST CONTAINER ==================== -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== MODAL OVERLAY ==================== -->
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal" id="modalContent"></div>
+    </div>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="container">
+
+        <!-- PIN Entry Screen -->
+        <section class="screen active" id="pinScreen">
+            <div class="pin-screen-wrapper">
+                <div class="pin-card">
+                    <h2>🔐 الرقم السري</h2>
+                    <p class="subtitle">أدخل الرمز المكون من 4 أرقام</p>
+                    <div class="pin-display" id="pinDisplay">
+                        <span class="pin-dot" id="dot0"></span>
+                        <span class="pin-dot" id="dot1"></span>
+                        <span class="pin-dot" id="dot2"></span>
+                        <span class="pin-dot" id="dot3"></span>
+                    </div>
+                    <p class="pin-message" id="pinMessage"></p>
+                    <div class="keypad">
+                        <button onclick="pressKey('1')">1</button>
+                        <button onclick="pressKey('2')">2</button>
+                        <button onclick="pressKey('3')">3</button>
+                        <button onclick="pressKey('4')">4</button>
+                        <button onclick="pressKey('5')">5</button>
+                        <button onclick="pressKey('6')">6</button>
+                        <button onclick="pressKey('7')">7</button>
+                        <button onclick="pressKey('8')">8</button>
+                        <button onclick="pressKey('9')">9</button>
+                        <button class="btn-clear" onclick="pressClear()">مسح</button>
+                        <button onclick="pressKey('0')">0</button>
+                        <button class="btn-enter" onclick="pressEnter()">دخول</button>
+                    </div>
+                </div>
+                <span class="admin-link" onclick="quickAdminAccess()">🔑 دخول المشرف (الرمز: 8447)</span>
+            </div>
+        </section>
+
+        <!-- Employee Dashboard Screen -->
+        <section class="screen" id="empDashboardScreen">
+            <div id="empDashboardContent"></div>
+        </section>
+
+        <!-- Admin Panel Screen -->
+        <section class="screen" id="adminScreen">
+            <div class="admin-tabs" id="adminTabs"></div>
+            <div id="adminContent"></div>
+        </section>
+
+    </main>
+
+    <!-- ==================== BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-btn active" onclick="goToPIN()">
+            <span class="nav-icon">🏠</span><span>الرئيسية</span>
+        </button>
+        <button class="nav-btn" id="navEmpBtn" style="display:none;" onclick="showEmpDashboard()">
+            <span class="nav-icon">👤</span><span>حسابي</span>
+        </button>
+        <button class="nav-btn" id="navAdminBtn" style="display:none;" onclick="goToAdmin()">
+            <span class="nav-icon">⚙️</span><span>الإدارة</span>
+        </button>
+    </nav>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // ============ STORAGE KEYS ============
+        const KEYS = {
+            employees: 'hr_emp',
+            attendance: 'hr_att',
+            deductions: 'hr_ded',
+            inventory: 'hr_inv',
+            expenses: 'hr_exp',
+            payments: 'hr_pay',
+            adminPIN: 'hr_admin_pin'
+        };
+
+        function getData(key) { try { return JSON.parse(localStorage.getItem(key)) || []; } catch (e) { return []; } }
+
+        function setData(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+        function getEmployees() { return getData(KEYS.employees); }
+
+        function setEmployees(data) { setData(KEYS.employees, data); }
+
+        function getAttendance() { return getData(KEYS.attendance); }
+
+        function setAttendance(data) { setData(KEYS.attendance, data); }
+
+        function getDeductions() { return getData(KEYS.deductions); }
+
+        function setDeductions(data) { setData(KEYS.deductions, data); }
+
+        function getInventory() { return getData(KEYS.inventory); }
+
+        function setInventory(data) { setData(KEYS.inventory, data); }
+
+        function getExpenses() { return getData(KEYS.expenses); }
+
+        function setExpenses(data) { setData(KEYS.expenses, data); }
+
+        function getPayments() { return getData(KEYS.payments); }
+
+        function setPayments(data) { setData(KEYS.payments, data); }
+
+        function getAdminPIN() { return localStorage.getItem(KEYS.adminPIN) || '8447'; }
+
+        // ============ HELPERS ============
+        function generateID() { return Date.now().toString(36) + Math.random().toString(36).substring(2, 7); }
+
+        function today() { return new Date().toISOString().split('T')[0]; }
+
+        function nowTime() { return new Date().toTimeString().split(' ')[0].substring(0, 8); }
+
+        function currentMonth() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+        }
+
+        function weekStart() {
+            const d = new Date();
+            d.setDate(d.getDate() - d.getDay());
+            d.setHours(0, 0, 0, 0);
+            return d.toISOString().split('T')[0];
+        }
+
+        function formatCurrency(amount) { return Number(amount || 0).toFixed(2) + ' ر.س'; }
+
+        function timeDiffHours(t1, t2) {
+            const [h1, m1, s1] = t1.split(':').map(Number);
+            const [h2, m2, s2] = t2.split(':').map(Number);
+            return ((h2 - h1) * 3600 + (m2 - m1) * 60 + (s2 - s1)) / 3600;
+        }
+
+        function getAttendanceByEmployee(empId, dateStr) {
+            const all = getAttendance();
+            if (dateStr) return all.filter(a => a.employeeId === empId && a.date === dateStr);
+            return all.filter(a => a.employeeId === empId);
+        }
+
+        function getPeriodAttendance(empId, periodType) {
+            const att = getAttendance();
+            if (periodType === 'weekly') {
+                const start = weekStart();
+                return att.filter(a => a.employeeId === empId && a.date >= start);
+            }
+            const month = currentMonth();
+            return att.filter(a => a.employeeId === empId && a.date.startsWith(month));
+        }
+
+        function getPeriodDeductions(empId, periodType) {
+            const ded = getDeductions();
+            const exp = getExpenses();
+            let startDate;
+            if (periodType === 'weekly') startDate = weekStart();
+            else startDate = currentMonth() + '-01';
+
+            const productDed = ded.filter(d => d.employeeId === empId && d.date >= startDate)
+                .reduce((s, d) => s + (d.totalAmount || 0), 0);
+            const cashExp = exp.filter(e => e.employeeId === empId && e.date >= startDate)
+                .reduce((s, e) => s + (e.amount || 0), 0);
+            return { productDed, cashExp, total: productDed + cashExp };
+        }
+
+        function calculatePeriodHours(empId, periodType) {
+            const records = getPeriodAttendance(empId, periodType);
+            let total = 0;
+            records.forEach(r => { if (r.hoursWorked) total += r.hoursWorked; });
+            const openToday = getAttendanceByEmployee(empId, today())
+                .filter(a => !a.checkOut && a.checkIn);
+            const periodStart = periodType === 'weekly' ? weekStart() : currentMonth() + '-01';
+            openToday.forEach(a => {
+                if (a.date >= periodStart) total += timeDiffHours(a.checkIn, nowTime());
+            });
+            return total;
+        }
+
+        // ============ TOAST ============
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ============ NAVIGATION ============
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            const screen = document.getElementById(screenId);
+            if (screen) screen.classList.add('active');
+        }
+
+        function updateBottomNav(activeBtn) {
+            const btns = document.querySelectorAll('#bottomNav .nav-btn');
+            btns.forEach(b => b.classList.remove('active'));
+            const empBtn = document.getElementById('navEmpBtn');
+            const adminBtn = document.getElementById('navAdminBtn');
+            empBtn.style.display = 'none';
+            adminBtn.style.display = 'none';
+
+            if (activeBtn === 'employee') {
+                empBtn.style.display = 'flex';
+                empBtn.classList.add('active');
+            } else if (activeBtn === 'admin') {
+                adminBtn.style.display = 'flex';
+                adminBtn.classList.add('active');
+            } else {
+                btns[0].classList.add('active');
+            }
+        }
+
+        function goToPIN() {
+            showScreen('pinScreen');
+            resetPIN();
+            document.getElementById('pinMessage').textContent = '';
+            document.getElementById('pinMessage').className = 'pin-message';
+            updateBottomNav('home');
+            currentEmployee = null;
+            sessionStorage.removeItem('currentEmp');
+        }
+
+        function showEmpDashboard() {
+            if (currentEmployee) {
+                showScreen('empDashboardScreen');
+                renderEmpDashboard(currentEmployee);
+                updateBottomNav('employee');
+            }
+        }
+
+        function goToAdmin() {
+            showScreen('adminScreen');
+            initAdminTabs();
+            switchAdminTab('tab-dashboard');
+            updateBottomNav('admin');
+        }
+
+        // ============ CLOCK ============
+        function updateHeaderClock() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateStr = now.toLocaleDateString('ar-SA', options);
+            const timeStr = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('headerTime').textContent = `${dateStr} | ${timeStr}`;
+        }
+        setInterval(updateHeaderClock, 1000);
+        updateHeaderClock();
+
+        // ============ PIN ENTRY ============
+        let pinBuffer = '';
+        let currentEmployee = null;
+
+        function resetPIN() {
+            pinBuffer = '';
+            updatePinDisplay();
+            document.querySelectorAll('.pin-dot').forEach(d => d.classList.remove('filled', 'error'));
+        }
+
+        function updatePinDisplay() {
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById('dot' + i);
+                dot.classList.remove('filled', 'error');
+                if (i < pinBuffer.length) dot.classList.add('filled');
+            }
+        }
+
+        function pressKey(num) {
+            if (pinBuffer.length >= 4) return;
+            pinBuffer += num;
+            updatePinDisplay();
+            document.getElementById('pinMessage').textContent = '';
+            document.getElementById('pinMessage').className = 'pin-message';
+            document.querySelectorAll('.pin-dot').forEach(d => d.classList.remove('error'));
+        }
+
+        function pressClear() {
+            resetPIN();
+            document.getElementById('pinMessage').textContent = '';
+            document.getElementById('pinMessage').className = 'pin-message';
+        }
+
+        function shakeDots() {
+            document.querySelectorAll('.pin-dot').forEach(d => d.classList.add('error'));
+            setTimeout(() => document.querySelectorAll('.pin-dot').forEach(d => d.classList.remove('error')), 500);
+        }
+
+        function pressEnter() {
+            if (pinBuffer.length < 4) {
+                document.getElementById('pinMessage').textContent = '⚠️ الرجاء إدخال 4 أرقام';
+                document.getElementById('pinMessage').className = 'pin-message error';
+                shakeDots();
+                return;
+            }
+            const enteredPIN = pinBuffer;
+            resetPIN();
+
+            // Admin check
+            if (enteredPIN === getAdminPIN()) {
+                document.getElementById('pinMessage').textContent = '✅ دخول المشرف...';
+                document.getElementById('pinMessage').className = 'pin-message success';
+                setTimeout(() => {
+                    document.getElementById('pinMessage').textContent = '';
+                    document.getElementById('pinMessage').className = 'pin-message';
+                    goToAdmin();
+                }, 400);
+                return;
+            }
+
+            // Employee check
+            const employees = getEmployees();
+            const emp = employees.find(e => e.pin === enteredPIN);
+            if (!emp) {
+                document.getElementById('pinMessage').textContent = '❌ رمز غير صحيح';
+                document.getElementById('pinMessage').className = 'pin-message error';
+                shakeDots();
+                return;
+            }
+
+            // Process attendance
+            const action = determineAttendanceAction(emp.id);
+            let actionMsg = '';
+            if (action === 'check-in') {
+                createAttendanceRecord(emp.id, 'check-in');
+                actionMsg = '✅ تم تسجيل الحضور';
+            } else if (action === 'check-out') {
+                completeCheckOut(emp.id);
+                actionMsg = '👋 تم تسجيل الانصراف';
+            } else if (action === 'limit-reached') {
+                actionMsg = '⚠️ تم الوصول للحد الأقصى (5 دورات)';
+            }
+
+            document.getElementById('pinMessage').textContent = actionMsg;
+            document.getElementById('pinMessage').className = 'pin-message success';
+            currentEmployee = emp;
+            sessionStorage.setItem('currentEmp', JSON.stringify(emp));
+            setTimeout(() => {
+                document.getElementById('pinMessage').textContent = '';
+                document.getElementById('pinMessage').className = 'pin-message';
+                showScreen('empDashboardScreen');
+                renderEmpDashboard(emp);
+                updateBottomNav('employee');
+            }, 500);
+        }
+
+        function quickAdminAccess() {
+            pinBuffer = getAdminPIN();
+            updatePinDisplay();
+            pressEnter();
+        }
+
+        // ============ ATTENDANCE LOGIC ============
+        function determineAttendanceAction(empId) {
+            const dateStr = today();
+            const records = getAttendanceByEmployee(empId, dateStr)
+                .sort((a, b) => a.checkIn.localeCompare(b.checkIn));
+
+            if (records.length === 0) return 'check-in';
+
+            const lastRecord = records[records.length - 1];
+            if (lastRecord.checkOut === null || lastRecord.checkOut === '') return 'check-out';
+
+            const completedCycles = records.filter(r => r.checkOut !== null && r.checkOut !== '');
+            if (completedCycles.length >= 5) return 'limit-reached';
+
+            return 'check-in';
+        }
+
+        function createAttendanceRecord(empId, type) {
+            const dateStr = today();
+            const timeStr = nowTime();
+            const all = getAttendance();
+            const record = {
+                id: generateID(),
+                employeeId: empId,
+                date: dateStr,
+                checkIn: type === 'check-in' ? timeStr : null,
+                checkOut: null,
+                hoursWorked: null,
+            };
+            all.push(record);
+            setAttendance(all);
+            return record;
+        }
+
+        function completeCheckOut(empId) {
+            const dateStr = today();
+            const all = getAttendance();
+            const records = all.filter(a =>
+                a.employeeId === empId && a.date === dateStr && (a.checkOut === null || a.checkOut === '')
+            );
+            if (records.length === 0) return null;
+            const openRecord = records[records.length - 1];
+            openRecord.checkOut = nowTime();
+            openRecord.hoursWorked = timeDiffHours(openRecord.checkIn, openRecord.checkOut);
+            setAttendance(all);
+            return openRecord;
+        }
+
+        // ============ EMPLOYEE DASHBOARD ============
+        function renderEmpDashboard(emp) {
+            const periodType = emp.payCycle || 'monthly';
+            const periodLabel = periodType === 'weekly' ? 'أسبوعي' : 'شهري';
+            const hours = calculatePeriodHours(emp.id, periodType);
+            const grossSalary = hours * (emp.hourlyWage || 0);
+            const deductions = getPeriodDeductions(emp.id, periodType);
+            const netSalary = grossSalary - deductions.total;
+
+            const container = document.getElementById('empDashboardContent');
+            container.innerHTML = `
+            <div class="profile-card">
+              <div class="avatar">${emp.name ? emp.name.substring(0, 2) : '👤'}</div>
+              <h3 style="color:var(--gray-900); margin-bottom:2px;">${emp.name || 'موظف'}</h3>
+              <span class="badge ${periodType==='weekly'?'badge-orange':'badge-green'}">دورة الدفع: ${periodLabel}</span>
+              <p style="color:var(--gray-500);font-size:0.78rem;margin-top:4px;">الرمز: ${emp.pin} | أجر الساعة: ${formatCurrency(emp.hourlyWage||0)}</p>
+            </div>
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value">${hours.toFixed(2)}</div>
+                <div class="stat-label">ساعات العمل (${periodLabel})</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">${formatCurrency(grossSalary)}</div>
+                <div class="stat-label">الراتب الإجمالي</div>
+              </div>
+              <div class="stat-card danger">
+                <div class="stat-value">${formatCurrency(deductions.productDed)}</div>
+                <div class="stat-label">خصومات المنتجات</div>
+              </div>
+              <div class="stat-card warning">
+                <div class="stat-value">${formatCurrency(deductions.cashExp)}</div>
+                <div class="stat-label">مصاريف نقدية</div>
+              </div>
+              <div class="stat-card success">
+                <div class="stat-value">${formatCurrency(netSalary)}</div>
+                <div class="stat-label">صافي الراتب</div>
+              </div>
+            </div>
+            <button class="btn btn-accent btn-block" onclick="paySalaryAndReset('${emp.id}')">
+              💸 دفع الراتب وتصفير الحساب
+            </button>
+            <p style="text-align:center;color:var(--gray-400);font-size:0.7rem;margin-top:8px;">
+              بعد الدفع يتم تصفير ساعات وخصومات الدورة الحالية
+            </p>
+          `;
+        }
+
+        function paySalaryAndReset(empId) {
+            const emp = getEmployees().find(e => e.id === empId);
+            if (!emp) return;
+            const periodType = emp.payCycle || 'monthly';
+            const periodLabel = periodType === 'weekly' ? 'الأسبوعية' : 'الشهرية';
+            const hours = calculatePeriodHours(empId, periodType);
+            const grossSalary = hours * (emp.hourlyWage || 0);
+            const deductions = getPeriodDeductions(empId, periodType);
+            const netSalary = grossSalary - deductions.total;
+
+            if (!confirm(
+                    `تأكيد دفع الراتب ${periodLabel}?\n\n` +
+                    `الموظف: ${emp.name}\n` +
+                    `الساعات: ${hours.toFixed(2)}\n` +
+                    `الإجمالي: ${formatCurrency(grossSalary)}\n` +
+                    `الخصومات: ${formatCurrency(deductions.total)}\n` +
+                    `صافي الراتب: ${formatCurrency(netSalary)}\n\n` +
+                    `سيتم تصفير ساعات وخصومات هذه الدورة.`
+                )) return;
+
+            // Record payment
+            const payments = getPayments();
+            payments.push({
+                id: generateID(),
+                employeeId: empId,
+                employeeName: emp.name,
+                date: today(),
+                periodType,
+                periodStart: periodType === 'weekly' ? weekStart() : currentMonth() + '-01',
+                hours,
+                grossSalary,
+                productDeductions: deductions.productDed,
+                cashExpenses: deductions.cashExp,
+                totalDeductions: deductions.total,
+                netSalary,
+                paidAt: new Date().toISOString()
+            });
+            setPayments(payments);
+
+            // Reset period data
+            const periodStart = periodType === 'weekly' ? weekStart() : currentMonth() + '-01';
+            let att = getAttendance().filter(a => !(a.employeeId === empId && a.date >= periodStart));
+            setAttendance(att);
+            let ded = getDeductions().filter(d => !(d.employeeId === empId && d.date >= periodStart));
+            setDeductions(ded);
+            let exp = getExpenses().filter(e => !(e.employeeId === empId && e.date >= periodStart));
+            setExpenses(exp);
+
+            showToast(`✅ تم دفع ${formatCurrency(netSalary)} وتصفير الحساب`, 'success');
+            currentEmployee = getEmployees().find(e => e.id === empId) || emp;
+            renderEmpDashboard(currentEmployee);
+        }
+
+        // ============ ADMIN PANEL ============
+        function initAdminTabs() {
+            const tabsContainer = document.getElementById('adminTabs');
+            tabsContainer.innerHTML = `
+            <button class="admin-tab active" data-tab="tab-dashboard">📊 الإحصائيات</button>
+            <button class="admin-tab" data-tab="tab-employees">👥 الموظفين</button>
+            <button class="admin-tab" data-tab="tab-attendance">🕐 الحضور</button>
+            <button class="admin-tab" data-tab="tab-deductions">🛒 خصومات المنتجات</button>
+            <button class="admin-tab" data-tab="tab-expenses">🧾 مصاريف نقدية</button>
+            <button class="admin-tab" data-tab="tab-inventory">📦 المخزون</button>
+            <button class="admin-tab" data-tab="tab-payments">💰 المدفوعات</button>
+            <button class="admin-tab" data-tab="tab-export">📥 تصدير</button>
+          `;
+            tabsContainer.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    tabsContainer.querySelectorAll('.admin-tab').forEach(t => t.classList.remove(
+                        'active'));
+                    this.classList.add('active');
+                    switchAdminTab(this.dataset.tab);
+                });
+            });
+        }
+
+        function switchAdminTab(tabName) {
+            const content = document.getElementById('adminContent');
+            switch (tabName) {
+                case 'tab-dashboard':
+                    content.innerHTML = renderAdminDashboard();
+                    break;
+                case 'tab-employees':
+                    content.innerHTML = renderAdminEmployees();
+                    break;
+                case 'tab-attendance':
+                    content.innerHTML = renderAdminAttendance();
+                    break;
+                case 'tab-deductions':
+                    content.innerHTML = renderAdminDeductions();
+                    break;
+                case 'tab-expenses':
+                    content.innerHTML = renderAdminExpenses();
+                    break;
+                case 'tab-inventory':
+                    content.innerHTML = renderAdminInventory();
+                    break;
+                case 'tab-payments':
+                    content.innerHTML = renderAdminPayments();
+                    break;
+                case 'tab-export':
+                    content.innerHTML = renderAdminExport();
+                    break;
+                default:
+                    content.innerHTML = renderAdminDashboard();
+            }
+        }
+
+        function renderAdminDashboard() {
+            const emp = getEmployees();
+            const att = getAttendance();
+            const todayStr = today();
+            const present = new Set(att.filter(a => a.date === todayStr).map(a => a.employeeId)).size;
+            const payments = getPayments();
+            const totalPaid = payments.reduce((s, p) => s + (p.netSalary || 0), 0);
+
+            return `
+            <div class="card">
+              <div class="card-header"><span class="card-title">📊 لوحة الإحصائيات</span></div>
+              <div class="stats-grid">
+                <div class="stat-card"><div class="stat-value">${emp.length}</div><div class="stat-label">إجمالي الموظفين</div></div>
+                <div class="stat-card"><div class="stat-value">${present}</div><div class="stat-label">الحضور اليوم</div></div>
+                <div class="stat-card success"><div class="stat-value">${formatCurrency(totalPaid)}</div><div class="stat-label">إجمالي المدفوعات</div></div>
+                <div class="stat-card"><div class="stat-value">${payments.length}</div><div class="stat-label">عدد عمليات الدفع</div></div>
+              </div>
+            </div>
+            <div class="card">
+              <p style="color:var(--gray-600);">التاريخ: <strong>${todayStr}</strong> | الشهر: <strong>${currentMonth()}</strong></p>
+              <p style="color:var(--gray-500);font-size:0.75rem;">عدد سجلات الحضور: <strong>${att.length}</strong></p>
+            </div>
+          `;
+        }
+
+        function renderAdminEmployees() {
+            const employees = getEmployees();
+            let rows = '';
+            employees.forEach(emp => {
+                rows += `
+              <tr>
+                <td>${emp.name || '-'}</td>
+                <td>${emp.pin}</td>
+                <td>${formatCurrency(emp.hourlyWage || 0)}</td>
+                <td><span class="badge ${emp.payCycle==='weekly'?'badge-orange':'badge-green'}">${emp.payCycle==='weekly'?'أسبوعي':'شهري'}</span></td>
+                <td>
+                  <button class="btn btn-outline btn-xs" onclick="editEmployee('${emp.id}')">✏️</button>
+                  <button class="btn btn-danger btn-xs" onclick="deleteEmployee('${emp.id}')">🗑️</button>
+                </td>
+              </tr>`;
+            });
+            if (!rows) rows = '<tr><td colspan="5" style="text-align:center;color:var(--gray-400);">لا يوجد موظفين</td></tr>';
+            return `
+            <div class="card">
+              <div class="card-header">
+                <span class="card-title">👥 قائمة الموظفين</span>
+                <button class="btn btn-primary btn-sm" onclick="openEmployeeModal()">➕ إضافة موظف</button>
+              </div>
+              <div class="table-wrap">
+                <table><thead><tr><th>الاسم</th><th>الرمز</th><th>الأجر/ساعة</th><th>الدورة</th><th>إجراءات</th></tr></thead>
+                <tbody>${rows}</tbody></table>
+              </div>
+            </div>`;
+        }
+
+        function openEmployeeModal(empId = null) {
+            const emp = empId ? getEmployees().find(e => e.id === empId) : null;
+            const isEdit = !!emp;
+            document.getElementById('modalContent').innerHTML = `
+            <h3>${isEdit ? '✏️ تعديل موظف' : '➕ إضافة موظف جديد'}</h3>
+            <div class="form-group"><label>الاسم الكامل</label><input type="text" id="fEmpName" value="${emp?emp.name||'':''}"></div>
+            <div class="form-row">
+              <div class="form-group"><label>الرمز السري (4 أرقام)</label><input type="text" id="fEmpPIN" maxlength="4" value="${emp?emp.pin||'':''}"></div>
+              <div class="form-group"><label>أجر الساعة (ر.س)</label><input type="number" id="fEmpWage" step="0.01" value="${emp?emp.hourlyWage||'':''}"></div>
+            </div>
+            <div class="form-group"><label>دورة الدفع</label><select id="fEmpCycle">
+              <option value="monthly" ${emp&&emp.payCycle==='monthly'?'selected':''}>شهري</option>
+              <option value="weekly" ${emp&&emp.payCycle==='weekly'?'selected':''}>أسبوعي</option>
+            </select></div>
+            <div class="modal-actions">
+              <button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+              <button class="btn btn-primary" id="btnSaveEmp" data-emp-id="${empId||''}">💾 حفظ</button>
+            </div>
+          `;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById('btnSaveEmp').addEventListener('click', function() {
+                saveEmployee(this.dataset.empId);
+            });
+        }
+
+        function saveEmployee(empId) {
+            const name = document.getElementById('fEmpName').value.trim();
+            const pin = document.getElementById('fEmpPIN').value.trim();
+            const wage = parseFloat(document.getElementById('fEmpWage').value) || 0;
+            const cycle = document.getElementById('fEmpCycle').value;
+            if (!name) return showToast('الرجاء إدخال الاسم', 'error');
+            if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) return showToast('الرجاء إدخال رمز سري من 4 أرقام', 'error');
+            const employees = getEmployees();
+            const dup = employees.find(e => e.pin === pin && e.id !== empId);
+            if (dup) return showToast('الرمز السري مستخدم', 'error');
+            if (empId) {
+                const idx = employees.findIndex(e => e.id === empId);
+                if (idx >= 0) { employees[idx].name = name;
+                    employees[idx].pin = pin;
+                    employees[idx].hourlyWage = wage;
+                    employees[idx].payCycle = cycle; }
+            } else {
+                employees.push({ id: generateID(), name, pin, hourlyWage: wage, payCycle: cycle, notes: '' });
+            }
+            setEmployees(employees);
+            closeModal();
+            switchAdminTab('tab-employees');
+            showToast('تم الحفظ بنجاح', 'success');
+        }
+
+        function editEmployee(empId) { openEmployeeModal(empId); }
+
+        function deleteEmployee(empId) {
+            if (!confirm('هل أنت متأكد من حذف هذا الموظف؟')) return;
+            setEmployees(getEmployees().filter(e => e.id !== empId));
+            setAttendance(getAttendance().filter(a => a.employeeId !== empId));
+            setDeductions(getDeductions().filter(d => d.employeeId !== empId));
+            setExpenses(getExpenses().filter(e => e.employeeId !== empId));
+            switchAdminTab('tab-employees');
+            showToast('تم الحذف', 'success');
+        }
+
+        function renderAdminAttendance() {
+            const attendance = getAttendance().sort((a, b) => b.date.localeCompare(a.date));
+            const empMap = {};
+            getEmployees().forEach(e => { empMap[e.id] = e.name || 'غير معروف'; });
+            let rows = attendance.slice(0, 150).map(a => `
+            <tr>
+              <td>${a.date}</td>
+              <td>${empMap[a.employeeId]||'محذوف'}</td>
+              <td>${a.checkIn||'-'}</td>
+              <td>${a.checkOut||'—'}</td>
+              <td>${a.hoursWorked!=null?a.hoursWorked.toFixed(2):'-'}</td>
+            </tr>`).join('');
+            if (!rows) rows = '<tr><td colspan="5" style="text-align:center;">لا توجد سجلات</td></tr>';
+            return `<div class="card"><div class="card-header"><span class="card-title">🕐 سجل الحضور</span></div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>الموظف</th><th>حضور</th><th>انصراف</th><th>ساعات</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        }
+
+        function renderAdminDeductions() {
+            const deductions = getDeductions().sort((a, b) => b.date.localeCompare(a.date));
+            const empMap = {};
+            getEmployees().forEach(e => { empMap[e.id] = e.name || 'غير معروف'; });
+            let rows = deductions.slice(0, 100).map(d => `
+            <tr>
+              <td>${d.date}</td><td>${empMap[d.employeeId]||'محذوف'}</td>
+              <td>${d.productName||'-'}</td><td>${d.quantity||0}</td>
+              <td>${formatCurrency(d.unitPrice||0)}</td><td>${formatCurrency(d.totalAmount||0)}</td>
+            </tr>`).join('');
+            if (!rows) rows = '<tr><td colspan="6" style="text-align:center;">لا توجد خصومات</td></tr>';
+            return `<div class="card"><div class="card-header"><span class="card-title">🛒 خصومات المنتجات</span><button class="btn btn-primary btn-sm" onclick="openDeductionModal()">➕ إضافة</button></div><div class="table-wrap"><table><thead><tr><th>تاريخ</th><th>موظف</th><th>منتج</th><th>كمية</th><th>سعر</th><th>إجمالي</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        }
+
+        function openDeductionModal() {
+            const empOpts = getEmployees().map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+            document.getElementById('modalContent').innerHTML = `
+            <h3>➕ إضافة خصم منتج</h3>
+            <select id="dEmp">${empOpts}</select>
+            <input id="dProduct" placeholder="اسم المنتج">
+            <input id="dQty" type="number" placeholder="الكمية" value="1" min="1">
+            <input id="dPrice" type="number" step="0.01" placeholder="سعر الوحدة">
+            <button class="btn btn-primary btn-block" onclick="saveDeduction()">حفظ</button>
+            <button class="btn btn-outline btn-block" onclick="closeModal()">إلغاء</button>
+          `;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        }
+
+        function saveDeduction() {
+            const empId = document.getElementById('dEmp').value;
+            const product = document.getElementById('dProduct').value.trim();
+            const qty = parseFloat(document.getElementById('dQty').value) || 0;
+            const price = parseFloat(document.getElementById('dPrice').value) || 0;
+            if (!product || qty <= 0) return showToast('بيانات ناقصة', 'error');
+            const deductions = getDeductions();
+            deductions.push({
+                id: generateID(),
+                employeeId: empId,
+                date: today(),
+                productName: product,
+                quantity: qty,
+                unitPrice: price,
+                totalAmount: qty * price
+            });
+            setDeductions(deductions);
+            // Reduce inventory
+            const inv = getInventory();
+            const item = inv.find(i => i.productName === product);
+            if (item) { item.quantity = Math.max(0, (item.quantity || 0) - qty);
+                setInventory(inv); }
+            closeModal();
+            switchAdminTab('tab-deductions');
+            showToast('تم الحفظ', 'success');
+        }
+
+        function renderAdminExpenses() {
+            const expenses = getExpenses().sort((a, b) => b.date.localeCompare(a.date));
+            let rows = expenses.slice(0, 100).map(e => `
+            <tr><td>${e.date}</td><td>${e.employeeName||''}</td><td>${formatCurrency(e.amount||0)}</td><td>${e.reason||'-'}</td></tr>
+          `).join('');
+            if (!rows) rows = '<tr><td colspan="4" style="text-align:center;">لا توجد مصاريف</td></tr>';
+            return `<div class="card"><div class="card-header"><span class="card-title">🧾 مصاريف نقدية</span><button class="btn btn-primary btn-sm" onclick="openExpenseModal()">➕ إضافة</button></div><div class="table-wrap"><table><thead><tr><th>تاريخ</th><th>موظف</th><th>مبلغ</th><th>سبب</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        }
+
+        function openExpenseModal() {
+            const empOpts = getEmployees().map(e => `<option value="${e.id}">${e.name}</option>`).join('');
+            document.getElementById('modalContent').innerHTML = `
+            <h3>➕ إضافة مصروف نقدي</h3>
+            <select id="expEmp">${empOpts}</select>
+            <input id="expAmount" type="number" step="0.01" placeholder="المبلغ">
+            <input id="expReason" placeholder="سبب المصروف">
+            <button class="btn btn-primary btn-block" onclick="saveExpense()">حفظ</button>
+            <button class="btn btn-outline btn-block" onclick="closeModal()">إلغاء</button>
+          `;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        }
+
+        function saveExpense() {
+            const empId = document.getElementById('expEmp').value;
+            const amount = parseFloat(document.getElementById('expAmount').value) || 0;
+            const reason = document.getElementById('expReason').value.trim();
+            if (amount <= 0) return showToast('أدخل مبلغاً صحيحاً', 'error');
+            const emp = getEmployees().find(e => e.id === empId);
+            const expenses = getExpenses();
+            expenses.push({ id: generateID(), employeeId: empId, employeeName: emp?.name || '', date: today(), amount,
+                reason });
+            setExpenses(expenses);
+            closeModal();
+            switchAdminTab('tab-expenses');
+            showToast('تم الحفظ', 'success');
+        }
+
+        function renderAdminInventory() {
+            const inv = getInventory();
+            let rows = inv.map(i => `
+            <tr>
+              <td>${i.productName}</td><td>${i.quantity||0}</td>
+              <td>${formatCurrency(i.unitPrice||0)}</td>
+              <td>${formatCurrency((i.quantity||0)*(i.unitPrice||0))}</td>
+            </tr>`).join('');
+            if (!rows) rows = '<tr><td colspan="4" style="text-align:center;">المخزون فارغ</td></tr>';
+            return `<div class="card"><div class="card-header"><span class="card-title">📦 المخزون</span><button class="btn btn-primary btn-sm" onclick="openInventoryModal()">➕ إضافة</button></div><div class="table-wrap"><table><thead><tr><th>المنتج</th><th>الكمية</th><th>سعر</th><th>قيمة</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        }
+
+        function openInventoryModal() {
+            document.getElementById('modalContent').innerHTML = `
+            <h3>➕ إضافة منتج للمخزون</h3>
+            <input id="invName" placeholder="اسم المنتج">
+            <input id="invQty" type="number" placeholder="الكمية" value="1" min="1">
+            <input id="invPrice" type="number" step="0.01" placeholder="سعر الوحدة">
+            <button class="btn btn-primary btn-block" onclick="saveInventory()">حفظ</button>
+            <button class="btn btn-outline btn-block" onclick="closeModal()">إلغاء</button>
+          `;
+            document.getElementById('modalOverlay').classList.remove('hidden');
+        }
+
+        function saveInventory() {
+            const name = document.getElementById('invName').value.trim();
+            const qty = parseInt(document.getElementById('invQty').value) || 0;
+            const price = parseFloat(document.getElementById('invPrice').value) || 0;
+            if (!name) return showToast('أدخل اسم المنتج', 'error');
+            const inv = getInventory();
+            inv.push({ id: generateID(), productName: name, quantity: qty, unitPrice: price });
+            setInventory(inv);
+            closeModal();
+            switchAdminTab('tab-inventory');
+            showToast('تم الحفظ', 'success');
+        }
+
+        function renderAdminPayments() {
+            const payments = getPayments().sort((a, b) => b.date.localeCompare(a.date));
+            let rows = payments.slice(0, 100).map(p => `
+            <tr><td>${p.date}</td><td>${p.employeeName||''}</td><td>${p.periodType==='weekly'?'أسبوعي':'شهري'}</td><td>${p.hours?.toFixed(2)||0}</td><td>${formatCurrency(p.netSalary||0)}</td></tr>
+          `).join('');
+            if (!rows) rows = '<tr><td colspan="5" style="text-align:center;">لا توجد مدفوعات</td></tr>';
+            return `<div class="card"><div class="card-header"><span class="card-title">💰 سجل المدفوعات</span></div><div class="table-wrap"><table><thead><tr><th>تاريخ</th><th>موظف</th><th>دورة</th><th>ساعات</th><th>صافي</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+        }
+
+        function renderAdminExport() {
+            return `
+            <div class="card">
+              <div class="card-header"><span class="card-title">📥 تصدير البيانات</span></div>
+              <button class="btn btn-primary btn-sm" onclick="exportCSV('attendance')">📊 تصدير الحضور</button>
+              <button class="btn btn-outline btn-sm" style="margin-right:6px;" onclick="exportCSV('employees')">👥 تصدير الموظفين</button>
+              <button class="btn btn-accent btn-sm" style="margin-right:6px;" onclick="exportCSV('payments')">💰 تصدير المدفوعات</button>
+            </div>`;
+        }
+
+        function exportCSV(type) {
+            let csv = '';
+            if (type === 'attendance') {
+                csv = 'التاريخ,الموظف,حضور,انصراف,ساعات\n';
+                const empMap = {};
+                getEmployees().forEach(e => { empMap[e.id] = e.name || ''; });
+                getAttendance().forEach(a => {
+                    csv +=
+                        `${a.date},"${empMap[a.employeeId]||''}",${a.checkIn||''},${a.checkOut||''},${a.hoursWorked||0}\n`;
+                });
+            } else if (type === 'employees') {
+                csv = 'الاسم,الرمز,الأجر,الدورة\n';
+                getEmployees().forEach(e => { csv +=
+                        `"${e.name}",${e.pin},${e.hourlyWage},${e.payCycle||'monthly'}\n`; });
+            } else if (type === 'payments') {
+                csv = 'تاريخ,موظف,دورة,ساعات,صافي\n';
+                getPayments().forEach(p => { csv +=
+                        `${p.date},"${p.employeeName}",${p.periodType},${p.hours},${p.netSalary}\n`; });
+            }
+            const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${type}_${today()}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('تم التصدير', 'success');
+        }
+
+        // ============ MODAL ============
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+            document.getElementById('modalContent').innerHTML = '';
+        }
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // ============ KEYBOARD SUPPORT ============
+        document.addEventListener('keydown', function(e) {
+            const pinScreen = document.getElementById('pinScreen');
+            if (!pinScreen.classList.contains('active')) return;
+            if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+            else if (e.key === 'Enter') pressEnter();
+            else if (e.key === 'Backspace') pressClear();
+        });
+
+        // ============ INITIALIZATION ============
+        function initApp() {
+            if (!localStorage.getItem(KEYS.adminPIN)) localStorage.setItem(KEYS.adminPIN, '8447');
+            if (getEmployees().length === 0) {
+                setEmployees([
+                    { id: generateID(), name: 'أحمد محمد', pin: '1234', hourlyWage: 25, payCycle: 'monthly',
+                        notes: '' },
+                    { id: generateID(), name: 'فاطمة علي', pin: '5678', hourlyWage: 30, payCycle: 'weekly',
+                    notes: '' },
+                ]);
+                setInventory([
+                    { id: generateID(), productName: 'وجبة غداء', quantity: 50, unitPrice: 15 },
+                    { id: generateID(), productName: 'مشروب', quantity: 100, unitPrice: 3 },
+                ]);
+            }
+            // Restore session
+            const savedEmp = sessionStorage.getItem('currentEmp');
+            if (savedEmp) {
+                try { currentEmployee = JSON.parse(savedEmp); } catch (e) { currentEmployee = null; }
+            }
+            showScreen('pinScreen');
+            resetPIN();
+            updateBottomNav('home');
+        }
+
+        initApp();
+        console.log('✅ نظام الحضور والرواتب 2026 جاهز | رمز المشرف: 8447 | نموذج موظف: 1234');
+    </script>
+</body>
+</html>
